@@ -4,23 +4,23 @@
 
 package frc.robot.CommandGroups;
 
-import frc.robot.commands.DriveDistance;
-import frc.robot.commands.TurnDegrees;
-
+import frc.robot.AutoCommands.DriveDistance;
+import frc.robot.AutoCommands.DriveTime;
+import frc.robot.AutoCommands.TurnDegrees;
+import frc.robot.AutoCommands.TurnTime;
 import frc.robot.subsystems.Drivetrain;
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 
-public class AutonomousDistance extends SequentialCommandGroup {
+public class Autonomous extends SequentialCommandGroup {
   /**
    * Creates a new Autonomous Drive based on distance. This will drive out for a specified distance,
    * turn around and drive back.
    */
-  public AutonomousDistance(Drivetrain drivetrain) {
-    System.out.println("HelloAuto");
+  public Autonomous(Drivetrain drivetrain) {
     addCommands(
         new DriveDistance(-0.5, 10, drivetrain),
         new TurnDegrees(-0.5, 180, drivetrain),
-        new DriveDistance(-0.5, 10, drivetrain),
-        new TurnDegrees(0.5, 180, drivetrain));
+        new DriveTime(-0.5, 10, drivetrain),
+        new TurnTime(0.5, 180, drivetrain));
   }
 }

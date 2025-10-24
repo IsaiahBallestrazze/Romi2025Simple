@@ -1,13 +1,13 @@
 package frc.robot;
 
 import edu.wpi.first.wpilibj.Joystick;
-import frc.robot.commands.ArcadeDrive;
-import frc.robot.CommandGroups.AutonomousDistance;
-import frc.robot.CommandGroups.AutonomousTime;
+import frc.robot.CommandGroups.Autonomous;
+import frc.robot.TeleCommands.ArcadeDrive;
 import frc.robot.subsystems.Drivetrain;
 import frc.robot.subsystems.OnBoardIO;
 
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 
 
 // structure of the robot (including subsystems, commands, and button mappings) should be declared HERE, in RobotContainer.
@@ -19,8 +19,9 @@ public class RobotContainer {
   
   // Assumes a gamepad plugged into channel 0
   private final Joystick m_controller = new Joystick(0);
-
-    public RobotContainer() {
+  JoystickButton buttonName = new JoystickButton(m_controller,1);    
+  
+  public RobotContainer() {
     // calls button bindings
     configureButtonBindings();
   }
@@ -34,12 +35,8 @@ public class RobotContainer {
 
   }
 
-  public Command getAutonomousCommand() { //chooses autonoumous distance
-    return new AutonomousDistance(m_drivetrain);
-  }
-
-  public Command getAutonomousCommandTwo() { //chooses autonoumous time, currently not in use
-    return new AutonomousTime(m_drivetrain);
+  public Command getAutonomousCommand() { //chooses a command group to call for autonomous
+    return new Autonomous(m_drivetrain);
   }
 
   public Command getArcadeDriveCommand() {
